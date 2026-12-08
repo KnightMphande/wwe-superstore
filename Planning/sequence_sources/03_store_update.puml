@@ -1,0 +1,21 @@
+@startuml
+title WWE Superstore: Store UPDATE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Edit Store in own dashboard
+B -> V: GET store-update(store_id)
+V -> M: Find store by ID and signed-in vendor
+M -> D: SELECT owned store
+D --> M: Owned store
+M --> V: Store instance
+V --> B: 200 HTML: populated StoreForm
+B -> V: POST changed name/description + CSRF
+V -> M: Recheck ownership; validate and save form
+M -> D: UPDATE owned store
+D --> M: Saved
+V --> B: 302 to vendor dashboard
+note over V,D: Buyer: 403. Other vendor store: 404. Invalid form: render errors without saving.
+@enduml

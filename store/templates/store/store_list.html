@@ -1,0 +1,12 @@
+{% extends "store/base.html" %}
+{% block title %}Stores | WWE Superstore{% endblock %}
+{% block content %}
+<h1>{% if vendor %}Stores by {{ vendor.business_name }}{% else %}All Stores{% endif %}</h1>
+<p><a href="{% url 'vendor-list' %}">Browse Vendors</a></p>
+{% if user.vendor_profile %}<p><a href="{% url 'store-create' %}">Create Store</a> | <a href="{% url 'vendor-dashboard' %}">Manage My Stores</a></p>{% endif %}
+<div class="grid">{% for store in stores %}<article class="card">
+<h2><a href="{% url 'store-products' store.pk %}">{{ store.name }}</a></h2>
+<p>Vendor: <a href="{% url 'vendor-store-list' store.vendor_id %}">{{ store.vendor.business_name }}</a></p>
+<p>{{ store.description }}</p><a href="{% url 'store-products' store.pk %}">View Products</a>
+</article>{% empty %}<p>No stores available{% if vendor %} for this vendor{% endif %}.</p>{% endfor %}</div>
+{% endblock %}

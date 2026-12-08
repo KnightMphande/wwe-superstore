@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Store DELETE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Delete Store
+B -> V: GET store-delete(store_id)
+V -> M: Find owned store
+M -> D: SELECT store constrained by vendor
+D --> M: Store
+V --> B: 200 HTML: confirmation
+B -> V: POST confirmation + CSRF
+V -> M: Recheck ownership; atomic delete
+M -> D: Check protected order products; delete
+D --> M: Deleted OR ProtectedError
+V --> B: 302 dashboard + success or warning
+note over V,D: GET never deletes. Protected purchase history keeps the store and displays a warning. Other vendor: 404.
+@enduml

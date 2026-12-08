@@ -1,0 +1,18 @@
+@startuml
+title WWE Superstore: Product READ
+actor "Buyer / Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Select Stores, then View Products
+B -> V: GET store-products(store_id)
+V -> V: Require login and buyer/vendor profile
+V -> M: Resolve store; query its products
+M -> D: SELECT store; SELECT products by store_id
+D --> M: Matching catalogue records
+M --> V: Store and products
+V --> B: 200 HTML: product cards
+B --> A: Display products and detail links
+note over V,D: Unknown store: 404. Empty store: readable empty state. GET /api/stores/<id>/products/ returns JSON.
+@enduml

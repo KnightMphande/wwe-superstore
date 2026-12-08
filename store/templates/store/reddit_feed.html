@@ -1,0 +1,53 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+WWE Reddit Feed | WWE Superstore
+{% endblock %}
+
+{% block content %}
+
+<h1>WWE Reddit Feed</h1>
+
+<p>
+    Recent posts from the WWE community on Reddit.
+</p>
+
+{% if posts %}
+
+    {% for post in posts %}
+
+        <article class="card">
+
+            <h2>
+                {{ post.title }}
+            </h2>
+
+            <p>
+                Posted by
+                <strong>
+                    u/{{ post.author }}
+                </strong>
+            </p>
+
+            <a
+                href="{{ post.url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View Original Reddit Post
+            </a>
+
+        </article>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>
+        Reddit posts could not be loaded right now.
+        Reddit may require authenticated API access.
+    </p>
+
+{% endif %}
+
+{% endblock %}

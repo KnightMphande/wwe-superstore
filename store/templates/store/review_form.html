@@ -1,0 +1,38 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h1>
+    Review {{ product.name }}
+</h1>
+
+{% if verified_purchase %}
+
+    <p>
+        ✓ This review will be marked as a
+        verified purchase.
+    </p>
+
+{% else %}
+
+    <p>
+        You haven't purchased this product.
+        Your review will be marked unverified.
+    </p>
+
+{% endif %}
+
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Save Review
+    </button>
+
+</form>
+
+{% endblock %}

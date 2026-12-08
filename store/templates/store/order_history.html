@@ -1,0 +1,52 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+My Orders | WWE Superstore
+{% endblock %}
+
+{% block content %}
+
+<h1>My Orders</h1>
+
+{% if orders %}
+
+    {% for order in orders %}
+
+        <article class="card">
+
+            <h2>
+                Order #{{ order.pk }}
+            </h2>
+
+            <p>
+                <strong>Date:</strong>
+                {{ order.created_at }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ order.status }}
+            </p>
+
+            <p>
+                <strong>Total:</strong>
+                R{{ order.total_amount }}
+            </p>
+
+            <a href="{% url 'order-detail' order.pk %}">
+                View Order
+            </a>
+
+        </article>
+
+    {% endfor %}
+
+{% else %}
+
+    <p>
+        You haven't placed any orders yet.
+    </p>
+
+{% endif %}
+
+{% endblock %}

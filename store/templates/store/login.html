@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | WWE Superstore</title>
+</head>
+
+<body>
+
+    {% extends "store/base.html" %}
+
+    {% block content %}
+
+    <h1>Login</h1>
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Login
+        </button>
+
+    </form>
+
+    <p>
+        <a href="{% url 'password-reset' %}">
+            Forgot password?
+        </a>
+    </p>
+
+    {% endblock %}
+
+
+    <a href="{% url 'buyer-register' %}">
+        Register as Buyer
+    </a>
+
+    <br>
+
+    <a href="{% url 'vendor-register' %}">
+        Register as Vendor
+    </a>
+
+    <br><br>
+
+    <a href="{% url 'product-list' %}">
+        ← Back to Store
+    </a>
+
+</body>
+</html>

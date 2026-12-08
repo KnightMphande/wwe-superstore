@@ -1,0 +1,87 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h1>Vendor Dashboard</h1>
+
+<h2>
+    {{ vendor.business_name }}
+</h2>
+
+<p>
+    <a href="{% url 'store-create' %}">
+        + Create Another Store
+    </a>
+</p>
+
+{% if stores %}
+
+    {% for store in stores %}
+        <section class="card">
+            <h3><a href="{% url 'store-products' store.pk %}">{{ store.name }}</a></h3>
+
+            <p>{{ store.description }}</p>
+
+            <p>
+                <a href="{% url 'store-update' store.pk %}">
+                    Edit Store
+                </a>
+
+                |
+
+                <a href="{% url 'store-delete' store.pk %}">
+                    Delete Store
+                </a>
+            </p>
+
+            <p>
+                <a href="{% url 'product-create' store.pk %}">
+                    + Add Product to {{ store.name }}
+                </a>
+            </p>
+
+            <table>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Actions</th>
+                </tr>
+
+                {% for product in store.products.all %}
+                    <tr>
+                        <td>{{ product.name }}</td>
+                        <td>R{{ product.price }}</td>
+                        <td>{{ product.stock }}</td>
+                        <td>
+                            <a href="{% url 'product-update' product.pk %}">
+                                Edit
+                            </a>
+                            |
+                            <a href="{% url 'product-delete' product.pk %}">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">No products in this store yet.</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </section>
+    {% endfor %}
+
+{% else %}
+
+    <p>
+        You haven't created any stores yet.
+    </p>
+
+    <a href="{% url 'store-create' %}">
+        Create Your First Store
+    </a>
+
+{% endif %}
+
+{% endblock %}

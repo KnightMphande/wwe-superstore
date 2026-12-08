@@ -1,0 +1,133 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+Cart | WWE Superstore
+{% endblock %}
+
+
+{% block content %}
+
+<h1>Your Cart</h1>
+
+{% if items %}
+
+<table>
+
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Store</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for item in items %}
+
+        <tr>
+
+            <td>
+                {{ item.product.name }}
+            </td>
+
+            <td>
+                {{ item.product.store.name }}
+            </td>
+
+            <td>
+                R{{ item.product.price }}
+            </td>
+
+            <td>
+
+                <form
+                    method="post"
+                    action="{% url 'update-cart' item.product.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="{{ item.quantity }}"
+                        min="0"
+                        max="{{ item.product.stock }}"
+                    >
+
+                    <button type="submit">
+                        Update
+                    </button>
+
+                </form>
+
+            </td>
+
+            <td>
+                R{{ item.subtotal }}
+            </td>
+
+            <td>
+
+                <form
+                    method="post"
+                    action="{% url 'remove-from-cart' item.product.pk %}"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Remove
+                    </button>
+
+                </form>
+
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+
+<h2>
+    Total: R{{ total }}
+</h2>
+
+
+<div class="cart-actions">
+    <a href="{% url 'product-list' %}">
+        Continue Shopping
+    </a>
+
+    <form
+        method="post"
+        action="{% url 'checkout' %}"
+    >
+        {% csrf_token %}
+
+        <button type="submit">
+            Checkout
+        </button>
+    </form>
+</div>
+
+
+{% else %}
+
+<p>Your cart is empty.</p>
+
+<p>
+    <a href="{% url 'product-list' %}">
+        Continue Shopping
+    </a>
+</p>
+
+{% endif %}
+
+{% endblock %}

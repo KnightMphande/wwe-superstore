@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Product DELETE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Delete Product
+B -> V: GET product-delete(product_id)
+V -> M: Find owned product
+M -> D: SELECT product by owner
+D --> M: Product
+V --> B: 200 HTML: confirmation
+B -> V: POST confirmation + CSRF
+V -> M: Recheck owner; delete product
+M -> D: Check OrderItem PROTECT; DELETE if allowed
+D --> M: Deleted OR ProtectedError
+V --> B: 302 dashboard + success or warning
+note over V,D: Purchased products remain protected. GET never deletes. Foreign product: 404.
+@enduml

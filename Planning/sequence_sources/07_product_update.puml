@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Product UPDATE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Edit Product
+B -> V: GET product-update(product_id)
+V -> M: Find product where store.vendor is caller
+M -> D: SELECT owned product
+D --> M: Product
+V --> B: 200 HTML: populated ProductForm
+B -> V: POST product fields/files + CSRF
+V -> M: Recheck ownership; validate ProductForm
+M -> D: UPDATE owned product
+D --> M: Saved
+V --> B: 302 vendor dashboard
+note over V,D: Foreign product: 404. Wrong profile: 403. Invalid form redisplays field errors.
+@enduml

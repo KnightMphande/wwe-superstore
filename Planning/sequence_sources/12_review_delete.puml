@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Review DELETE
+actor "Buyer" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Delete Review on Reviews page
+B -> V: GET review-delete(review_id)
+V -> M: Resolve review by ID and caller buyer
+M -> D: SELECT owned review
+D --> M: Review
+V --> B: 200 HTML: confirmation
+B -> V: POST confirmation + CSRF
+V -> M: Recheck owner; review.delete()
+M -> D: DELETE owned review
+D --> M: Deleted
+V --> B: 302 Reviews + success message
+note over V,D: Other buyer: 404. Vendor: 403. GET does not delete. Vendor review retrieval does not grant moderation rights.
+@enduml

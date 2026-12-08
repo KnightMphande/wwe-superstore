@@ -1,0 +1,9 @@
+{% extends "store/base.html" %}
+{% block title %}Vendors | WWE Superstore{% endblock %}
+{% block content %}
+<h1>Vendors</h1><p>Choose a vendor to browse their stores.</p>
+<div class="grid">{% for vendor in vendors %}<article class="card">
+<h2><a href="{% url 'vendor-store-list' vendor.pk %}">{{ vendor.business_name }}</a></h2>
+<p>Seller: {{ vendor.user.username }}</p><a href="{% url 'vendor-store-list' vendor.pk %}">View Stores</a>
+</article>{% empty %}<p>No vendors available yet.</p>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+@startuml
+title WWE Superstore: Product CREATE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Supply store_id and product fields
+B -> V: POST JSON with credentials
+V -> V: Authenticate; require vendor profile
+V -> M: Resolve store_id for signed-in vendor
+M -> D: SELECT owned store
+D --> M: Owned store
+V -> M: Validate ProductSerializer; save(store=store)
+M -> D: INSERT validated product
+D --> M: Product record
+M --> V: Serialised product
+V --> B: 201 Created + JSON
+B --> A: Display product
+note over V,D: Missing, malformed or foreign store_id: 400. Buyer: 403. Negative price/stock: 400.
+@enduml

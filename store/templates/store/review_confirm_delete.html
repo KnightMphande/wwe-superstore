@@ -1,0 +1,4 @@
+{% extends "store/base.html" %}
+{% block title %}Delete Review | WWE Superstore{% endblock %}
+{% block content %}<h1>Delete your review?</h1><p>{{ review.product.name }}: {{ review.comment }}</p>
+<form method="post">{% csrf_token %}<button type="submit">Delete Review</button> <a href="{% url 'review-list' %}">Cancel</a></form>{% endblock %}

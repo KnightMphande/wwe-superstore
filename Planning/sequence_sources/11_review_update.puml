@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Review UPDATE
+actor "Buyer" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Choose Edit Review on Reviews page
+B -> V: GET add-review(product_id)
+V -> M: Resolve review for caller buyer + product
+M -> D: SELECT existing review and prior purchase
+D --> M: Owned review and verification flag
+V --> B: 200 HTML: existing ReviewForm
+B -> V: POST changed rating/comment + CSRF
+V -> M: Validate existing instance; derive verified flag
+M -> D: UPDATE caller review (same primary key)
+D --> M: Saved
+V --> B: 302 product detail
+note over V,D: Lookup is tied to signed-in buyer, preventing edits to another buyer review. One review per buyer/product remains.
+@enduml

@@ -1,0 +1,18 @@
+@startuml
+title WWE Superstore: Review READ
+actor "Buyer / Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Select Reviews from navigation
+B -> V: GET review-list
+V -> V: Require login and buyer/vendor profile
+V -> M: Query reviews with buyer/product/store
+M -> D: SELECT reviews and related catalogue data
+D --> M: Review records
+M --> V: Reviews ordered newest first
+V --> B: 200 HTML: ratings, comments, verified status
+B --> A: Display available reviews directly
+note over V,D: No product-by-product search needed. Empty list displays a message. GET /api/reviews/ returns authenticated JSON.
+@enduml

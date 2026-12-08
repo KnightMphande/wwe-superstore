@@ -1,0 +1,110 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+{{ product.name }} | WWE Superstore
+{% endblock %}
+
+
+{% block content %}
+
+<a href="{% url 'product-list' %}">
+    ← Back to Products
+</a>
+
+<h1>{{ product.name }}</h1>
+
+{% if product.image %}
+    <img
+        src="{{ product.image.url }}"
+        alt="{{ product.name }}"
+        width="400"
+    >
+{% endif %}
+
+<p>
+    <strong>Store:</strong>
+    {% if user.is_authenticated %}<a href="{% url 'store-products' product.store_id %}">{{ product.store.name }}</a>{% else %}{{ product.store.name }}{% endif %}
+</p>
+
+<p>
+    {{ product.description }}
+</p>
+
+<h2>
+    R{{ product.price }}
+</h2>
+
+<p>
+    Stock: {{ product.stock }}
+</p>
+
+
+{% if user.is_authenticated and user.buyer_profile %}
+
+    {% if product.stock > 0 %}
+
+        <form
+            method="post"
+            action="{% url 'add-to-cart' product.pk %}"
+        >
+            {% csrf_token %}
+
+            <label>
+                Quantity
+            </label>
+
+            <input
+                type="number"
+                name="quantity"
+                value="1"
+                min="1"
+                max="{{ product.stock }}"
+            >
+
+            <button type="submit">
+                Add to Cart
+            </button>
+        </form>
+
+    {% endif %}
+
+    <p>
+        <a href="{% url 'add-review' product.pk %}">
+            Leave / Edit Review
+        </a>
+    </p>
+
+{% endif %}
+
+
+<hr>
+
+<h2>Reviews</h2>
+
+{% for review in product.reviews.all %}
+
+    <article>
+        <strong>
+            {{ review.buyer.user.username }}
+        </strong>
+
+        — {{ review.rating }}/5
+
+        {% if review.verified_purchase %}
+            <strong>✓ Verified Purchase</strong>
+        {% else %}
+            <span>Unverified Review</span>
+        {% endif %}
+
+        <p>
+            {{ review.comment }}
+        </p>
+    </article>
+
+{% empty %}
+
+    <p>No reviews yet.</p>
+
+{% endfor %}
+
+{% endblock %}

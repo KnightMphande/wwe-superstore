@@ -1,0 +1,27 @@
+# Virtual environments
+myenv/
+.venv/
+venv/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Local databases and credentials
+db.sqlite3
+.env
+
+# Generated Django output
+staticfiles/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Private backups and database exports
+data_backup.json
+*.sql
+*.sqlite3
+*.sqlite3.*

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}WWE Superstore{% endblock %}
+    </title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1100px;
+            margin: auto;
+            padding: 24px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        nav form {
+            display: inline;
+            margin: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        .message {
+            padding: 12px;
+            background: #eee;
+            margin-bottom: 10px;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        section.card {
+            margin-bottom: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <a href="{% url 'product-list' %}">
+        WWE Superstore
+    </a>
+
+    {% if user.is_authenticated %}
+        {% if user.buyer_profile or user.vendor_profile %}
+            <a href="{% url 'vendor-list' %}">Vendors</a>
+            <a href="{% url 'store-list' %}">Stores</a>
+            <a href="{% url 'product-list' %}">Products</a>
+            <a href="{% url 'review-list' %}">Reviews</a>
+        {% endif %}
+        <a href="{% url 'reddit-feed' %}">WWE Reddit</a>
+
+        <span>
+            Hi, {{ user.username }}
+        </span>
+
+        {% if user.buyer_profile %}
+            <a href="{% url 'cart' %}">
+                Cart
+            </a>
+
+            <a href="{% url 'order-history' %}">
+                My Orders
+            </a>
+        {% endif %}
+
+        {% if user.vendor_profile %}
+            <a href="{% url 'vendor-dashboard' %}">
+                Vendor Dashboard
+            </a>
+        {% endif %}
+
+        <form
+            method="post"
+            action="{% url 'logout' %}"
+        >
+            {% csrf_token %}
+            <button type="submit">
+                Logout
+            </button>
+        </form>
+
+    {% else %}
+
+        <a href="{% url 'login' %}">
+            Login
+        </a>
+
+        <a href="{% url 'buyer-register' %}">
+            Buyer Registration
+        </a>
+
+        <a href="{% url 'vendor-register' %}">
+            Vendor Registration
+        </a>
+        <a href="{% url 'reddit-feed' %}">
+            WWE Reddit
+        </a>
+
+    {% endif %}
+</nav>
+
+
+{% for message in messages %}
+    <div class="message">
+        {{ message }}
+    </div>
+{% endfor %}
+
+
+{% block content %}
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+{% extends "store/base.html" %}
+
+{% block content %}
+
+<h1>Delete Store</h1>
+
+<p>
+    Delete {{ store.name }}?
+</p>
+
+<p>
+    Warning: products belonging to this store
+    may also be removed.
+</p>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    <button type="submit">
+        Yes, Delete Store
+    </button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "store/base.html" %}
+
+{% block title %}
+Vendor Registration | WWE Superstore
+{% endblock %}
+
+{% block content %}
+
+<h1>Vendor Registration</h1>
+
+<form method="post">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Create Vendor Account
+    </button>
+
+</form>
+
+<p>
+    Already have an account?
+    <a href="{% url 'login' %}">
+        Login
+    </a>
+</p>
+
+<p>
+    Want to shop instead?
+    <a href="{% url 'buyer-register' %}">
+        Register as Buyer
+    </a>
+</p>
+
+{% endblock %}

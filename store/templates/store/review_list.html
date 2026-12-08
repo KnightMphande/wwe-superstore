@@ -1,0 +1,10 @@
+{% extends "store/base.html" %}
+{% block title %}Reviews | WWE Superstore{% endblock %}
+{% block content %}<h1>Reviews</h1><p>Browse available reviews across all stores.</p>
+{% for review in reviews %}<article class="card">
+<h2><a href="{% url 'product-detail' review.product_id %}">{{ review.product.name }}</a>: {{ review.rating }}/5</h2>
+<p>Store: <a href="{% url 'store-products' review.product.store_id %}">{{ review.product.store.name }}</a> | By {{ review.buyer.user.username }}</p>
+<p>{% if review.verified_purchase %}Verified purchase{% else %}Unverified review{% endif %} | {{ review.created_at }}</p>
+<p>{{ review.comment }}</p>
+{% if user.pk == review.buyer.user_id %}<p><a href="{% url 'add-review' review.product_id %}">Edit Review</a> | <a href="{% url 'review-delete' review.pk %}">Delete Review</a></p>{% endif %}
+</article>{% empty %}<p>No reviews available yet.</p>{% endfor %}{% endblock %}

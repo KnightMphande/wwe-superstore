@@ -1,0 +1,20 @@
+@startuml
+title WWE Superstore: Store CREATE
+actor "Vendor" as A
+participant "Browser / API client" as B
+participant "Django view" as V
+participant "Forms / ORM" as M
+database "MariaDB" as D
+A -> B: Submit store name and description
+B -> V: POST JSON with credentials
+V -> V: Authenticate; require vendor profile
+V -> M: StoreSerializer.is_valid()
+M --> V: Validated store fields
+V -> M: save(vendor=request.user.vendor_profile)
+M -> D: INSERT store with trusted vendor ID
+D --> M: Store record
+M --> V: Serialised store
+V --> B: 201 Created + JSON
+B --> A: Display created store
+note over V,D: Unauthenticated: 403. Buyer: 403. Invalid fields: 400. Client cannot override vendor.
+@enduml
